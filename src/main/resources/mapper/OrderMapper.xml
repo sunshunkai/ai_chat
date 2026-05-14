@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.aichat.mapper.OrderMapper">
+
+    <select id="findOrdersByUserId" resultType="OrderSummary">
+        SELECT id, order_no, user_id, total_amount, status, created_at
+        FROM orders
+        WHERE user_id = #{userId}
+        ORDER BY created_at DESC
+        LIMIT 20
+    </select>
+
+    <select id="findOrderByOrderNoAndUserId" resultType="OrderSummary">
+        SELECT id, order_no, user_id, total_amount, status, created_at
+        FROM orders
+        WHERE order_no = #{orderNo}
+          AND user_id = #{userId}
+        LIMIT 1
+    </select>
+
+    <select id="findOrderItemsByOrderIdAndUserId" resultType="OrderItemDetail">
+        SELECT oi.order_id,
+               oi.product_id,
+               p.name AS product_name,
+               oi.quantity,
+               oi.deal_price
+        FROM order_items oi
+        INNER JOIN orders o ON oi.order_id = o.id
+        INNER JOIN products p ON oi.product_id = p.id
+        WHERE oi.order_id = #{orderId}
+          AND o.user_id = #{userId}
+        ORDER BY oi.id
+    </select>
+</mapper>

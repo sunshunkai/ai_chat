@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能客服</title>
+    <link rel="stylesheet" th:href="@{/css/chat.css}" href="/css/chat.css">
+</head>
+<body>
+<div class="page-shell">
+    <header class="topbar">
+        <h1>智能客服</h1>
+        <div class="topbar-right">
+            <span id="currentUser" class="current-user"></span>
+            <button id="logoutBtn" type="button" class="btn-logout">退出</button>
+        </div>
+    </header>
+
+    <main class="chat-layout">
+        <aside class="session-pane">
+            <div class="session-header">
+                <h2>会话</h2>
+                <button id="newSessionBtn" type="button">新会话</button>
+            </div>
+            <div id="sessionList" class="session-list"></div>
+            <div id="contextMenu" class="context-menu" style="display: none;">
+                <button id="renameBtn" type="button">重命名</button>
+                <button id="deleteBtn" type="button">删除</button>
+            </div>
+        </aside>
+
+        <section class="chat-pane">
+            <div id="chatBox" class="chat-box"></div>
+            <div class="input-area">
+                <input id="messageInput" type="text" placeholder="请输入问题，例如：我有哪些订单？" maxlength="500">
+                <button id="sendBtn" type="button">发送</button>
+            </div>
+        </section>
+    </main>
+</div>
+<script th:src="@{/js/chat.js(v=${#dates.createNow().time})}" src="/js/chat.js"></script>
+</body>
+</html>

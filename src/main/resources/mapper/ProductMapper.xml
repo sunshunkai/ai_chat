@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.aichat.mapper.ProductMapper">
+
+    <select id="searchByKeyword" resultType="Product">
+        SELECT id, name, category, price, stock, status
+        FROM products
+        WHERE status = 'ON_SALE'
+          AND (name LIKE CONCAT('%', #{keyword}, '%') OR category LIKE CONCAT('%', #{keyword}, '%'))
+        ORDER BY id
+        LIMIT 20
+    </select>
+
+    <select id="findById" resultType="Product">
+        SELECT id, name, category, price, stock, status
+        FROM products
+        WHERE id = #{id}
+    </select>
+</mapper>

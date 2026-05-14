@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册 - 智能客服</title>
+    <link rel="stylesheet" th:href="@{/css/auth.css}" href="/css/auth.css">
+</head>
+<body>
+<div class="auth-container">
+    <div class="auth-card">
+        <h1>智能客服</h1>
+        <p class="subtitle">创建你的账号</p>
+        <form id="registerForm" onsubmit="return handleRegister(event)">
+            <div class="form-group">
+                <input type="text" id="phone" placeholder="手机号" maxlength="11" required>
+            </div>
+            <div class="form-group">
+                <input type="text" id="displayName" placeholder="昵称" maxlength="20" required>
+            </div>
+            <div class="form-group">
+                <input type="password" id="password" placeholder="密码（至少 6 位）" minlength="6" required>
+            </div>
+            <div class="form-group">
+                <input type="password" id="confirmPassword" placeholder="确认密码" minlength="6" required>
+            </div>
+            <div class="form-group">
+                <span id="registerMsg" class="msg"></span>
+            </div>
+            <button type="submit" class="btn-primary">注册</button>
+        </form>
+        <p class="auth-link">已有账号？<a href="/login">立即登录</a></p>
+    </div>
+</div>
+<script>
+function handleRegister(e) {
+    e.preventDefault();
+    const phone = document.getElementById('phone').value.trim();
+    const displayName = document.getElementById('displayName').value.trim();
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+    const msg = document.getElementById('registerMsg');
+
+    msg.textContent = '';
+    msg.className = 'msg';
+
+    if (!phone || phone.length !== 11) {
+        msg.textContent = '请输入正确的 11 位手机号';
+        msg.className = 'msg error';
+        return false;
+    }
+    if (!displayName) {
+        msg.textContent = '请输入昵称';
+        msg.className = 'msg error';
+        return false;
+    }
+    if (password.length < 6) {
+        msg.textContent = '密码至少需要 6 位字符';
+        msg.className = 'msg error';
+        return false;
+    }
+    if (password !== confirmPassword) {
+        msg.textContent = '两次输入的密码不一致';
+        msg.className = 'msg error';
+        return false;
+    }
+
+    fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone, password, displayName })
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.success) {
+            localStorage.setItem('user', JSON.stringify(data.user));
+            window.location.href = '/chat';
+        } else {
+            msg.textContent = data.message || '注册失败';
+            msg.className = 'msg error';
+        }
+    })
+    .catch(() => {
+        msg.textContent = '网络异常，请稍后重试';
+        msg.className = 'msg error';
+    });
+    return false;
+}
+</script>
+</body>
+</html>

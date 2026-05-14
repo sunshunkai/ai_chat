@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.aichat.mapper.UserMapper">
+
+    <select id="findAll" resultType="User">
+        SELECT id, phone, display_name, password_hash
+        FROM users
+        ORDER BY id
+    </select>
+
+    <select id="findById" resultType="User">
+        SELECT id, phone, display_name, password_hash
+        FROM users
+        WHERE id = #{id}
+        LIMIT 1
+    </select>
+
+    <select id="findByPhone" resultType="User">
+        SELECT id, phone, display_name, password_hash
+        FROM users
+        WHERE phone = #{phone}
+        LIMIT 1
+    </select>
+
+    <select id="findByPhoneAndPassword" resultType="User">
+        SELECT id, phone, display_name, password_hash
+        FROM users
+        WHERE phone = #{phone} AND password_hash = #{passwordHash}
+        LIMIT 1
+    </select>
+
+    <insert id="insert" parameterType="User" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO users (phone, display_name, password_hash)
+        VALUES (#{phone}, #{displayName}, #{passwordHash})
+    </insert>
+
+    <update id="updateLoginCode">
+        UPDATE users
+        SET login_code = #{loginCode},
+            login_code_updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+</mapper>

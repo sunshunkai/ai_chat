@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.aichat.mapper.ChatMessageMapper">
+
+    <insert id="insert" parameterType="ChatMessage" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO chat_messages (session_id, role, content, intent_code, created_at)
+        VALUES (#{sessionId}, #{role}, #{content}, #{intentCode}, #{createdAt})
+    </insert>
+
+    <select id="findBySessionId" resultType="ChatMessage">
+        SELECT id, session_id, role, content, intent_code, created_at
+        FROM chat_messages
+        WHERE session_id = #{sessionId}
+        ORDER BY created_at ASC, id ASC
+    </select>
+
+    <delete id="deleteBySessionId">
+        DELETE FROM chat_messages WHERE session_id = #{sessionId}
+    </delete>
+</mapper>

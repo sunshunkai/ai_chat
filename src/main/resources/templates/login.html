@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - 智能客服</title>
+    <link rel="stylesheet" th:href="@{/css/auth.css}" href="/css/auth.css">
+</head>
+<body>
+<div class="auth-container">
+    <div class="auth-card">
+        <h1>智能客服</h1>
+        <p class="subtitle">登录你的账号</p>
+        <form id="loginForm" onsubmit="return handleLogin(event)">
+            <div class="form-group">
+                <input type="text" id="phone" placeholder="手机号" maxlength="11" required>
+            </div>
+            <div class="form-group">
+                <input type="password" id="password" placeholder="密码" required>
+            </div>
+            <div class="form-group">
+                <span id="loginMsg" class="msg"></span>
+            </div>
+            <button type="submit" class="btn-primary">登录</button>
+        </form>
+        <p class="auth-link">还没有账号？<a href="/register">立即注册</a></p>
+    </div>
+</div>
+<script>
+function handleLogin(e) {
+    e.preventDefault();
+    const phone = document.getElementById('phone').value.trim();
+    const password = document.getElementById('password').value;
+    const msg = document.getElementById('loginMsg');
+
+    msg.textContent = '';
+    msg.className = 'msg';
+
+    if (!phone || phone.length !== 11) {
+        msg.textContent = '请输入正确的 11 位手机号';
+        msg.className = 'msg error';
+        return false;
+    }
+
+    fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone, password })
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.success) {
+            // 保存登录信息到 localStorage
+            localStorage.setItem('user', JSON.stringify(data.user));
+            window.location.href = '/chat';
+        } else {
+            msg.textContent = data.message || '登录失败';
+            msg.className = 'msg error';
+        }
+    })
+    .catch(() => {
+        msg.textContent = '网络异常，请稍后重试';
+        msg.className = 'msg error';
+    });
+    return false;
+}
+</script>
+</body>
+</html>
